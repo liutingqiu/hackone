@@ -1,7 +1,13 @@
 # 拼豆图纸工具 · 平板 APK
 
 把单文件网页 `拼豆图纸工具.html` 包装成 Android 平板 APK，并针对触摸/横屏做了适配。
-原始网页未改动，平板版是独立副本 `tablet/index.html`。
+独立网页版为 `apk/拼豆图纸工具.html`，平板版为 `apk/tablet/index.html`。
+
+2026-11-29 开场动画修复已同步到 `apk/` 源码和 APK。内部版本仍为 1.0.2 / code 3，沿用旧签名；回归 110/110、浏览器冒烟 4 场景通过，尚未进行真机测试。
+
+- [下载修复版 APK 与独立 HTML](https://github.com/liutingqiu/hackone/releases/tag/apk-v1.0.2-intro-fix)
+- [源码、构建与校验说明](apk/README.md)
+
 
 ## 产物
 

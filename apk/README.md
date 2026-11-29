@@ -1,7 +1,17 @@
 # 拼豆图纸工具 · 平板 APK
 
 把单文件网页 `拼豆图纸工具.html` 包装成 Android 平板 APK，并针对触摸/横屏做了适配。
-原始网页未改动，平板版是独立副本 `tablet/index.html`。
+独立网页版为 `拼豆图纸工具.html`，平板版为 `tablet/index.html`；本次修复同步更新两份页面。
+
+## 开场动画修复（2026-11-29）
+
+- 界面区块按光标从左上到右下的框选过程逐步显示，选择框与内容显露同步。
+- 发布包沿用原签名与包名 `com.pindou.pattern`，内部版本仍为 `versionName 1.0.2` / `versionCode 3`。
+- APK SHA256：`56bd1c75b9b2663adfb09fe4ae28f5d989db53c2328968391fae9d5c98c7224a`。
+- 回归检查通过 110/110；浏览器冒烟覆盖 4 个场景。尚未进行 Android 真机测试。
+- 回归命令：`node tools/verify-intro.js`；浏览器检查：`node tools/verify-intro-browser.js`（需已有 Playwright，可通过 `PLAYWRIGHT_MODULE` 指定）。
+- [下载此次修复的 APK 与独立 HTML](https://github.com/liutingqiu/hackone/releases/tag/apk-v1.0.2-intro-fix)。
+
 
 ## 产物
 
@@ -10,7 +20,7 @@
 | `dist/拼豆图纸-平板.apk` | 可直接安装的 APK（调试签名，181 KB，v1.0.2） |
 | `dist/pindou-tablet.apk` | 同上，ASCII 文件名，方便命令行/脚本 |
 | `tablet/index.html` | 平板版网页（可单独用浏览器打开） |
-| `拼豆图纸工具.html` | 原网页，保持原样 |
+| `拼豆图纸工具.html` | 独立网页版，包含本次开场动画修复 |
 
 ## 平板适配做了什么
 
