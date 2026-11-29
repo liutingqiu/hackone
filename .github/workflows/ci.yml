@@ -27,4 +27,7 @@ jobs:
         run: diff -q "app/拼豆图纸工具.html" product/index.html
 
       - name: 运行时回归
-        run: node --test tests/runtime.test.cjs
+        run: node --test tests/*.test.cjs
+
+      - name: 平板与独立网页开场动画回归
+        run: node apk/tools/verify-intro.js

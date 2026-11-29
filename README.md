@@ -12,6 +12,7 @@ v1.7 起，图纸可以导出成**纯文本 / ZIP 工程文件**（第一行「�
 | --- | --- |
 | 在线使用 | <https://hack.liutingqiu.xyz> |
 | 离线使用 | 双击 `product/index.html`，单文件，无需联网 |
+| Android 平板 | [APK 下载与源码说明](apk/README.md)，含触控适配、原生导入导出与开场动画修复 |
 | 发布说明 | [docs/RELEASE-NOTES.md](docs/RELEASE-NOTES.md) |
 | 作者 | [@liutingqiu](https://github.com/liutingqiu) · [@sshanersshaner](https://github.com/sshanersshaner) |
 
@@ -21,6 +22,7 @@ v1.7 起，图纸可以导出成**纯文本 / ZIP 工程文件**（第一行「�
 .
 ├── app/            单文件应用源码（app_template.html + palettes.json）与构建脚本
 ├── product/        构建产物，直接部署到 Cloudflare Pages
+├── apk/            Android 平板工程、独立网页、安装包与验证脚本
 ├── share/          分享短链服务（Cloudflare Worker + KV）
 ├── tests/          运行时回归（node --test）
 ├── tools/          小工具（journal.sh 等）
@@ -41,7 +43,8 @@ cd hackone
 
 open product/index.html            # 直接看效果，不用装任何依赖
 python3 app/build_html.py          # 改完源码重新构建
-node --test tests/runtime.test.cjs # 跑运行时回归
+node --test tests/*.test.cjs       # 运行时、开场动画与 APK 产物回归
+node apk/tools/verify-intro.js     # 平板与独立网页开场动画回归
 ```
 
 应用没有构建链、没有框架依赖：源码是 `app/app_template.html` 一个文件，构建脚本把

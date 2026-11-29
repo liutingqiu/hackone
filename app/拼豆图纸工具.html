@@ -6073,21 +6073,21 @@ renderProgress();
 
   /* ---------- 要“搭”的区块：先顶栏，再左栏、中间、右栏 ---------- */
   var DEFS = [
-    { sel:'#bar',                        type:'slide', label:'Topbar',   side:'r' },
-    { sel:'#modebar',                    type:'slide', label:'Toolbar',  side:'l' },
-    { sel:'#paintbar',                   type:'slide', label:'Toolbar',  side:'r' },
-    { sel:'#side .grp[data-g="docs"]',   type:'pop',   label:'Panel'    },
-    { sel:'#side .grp[data-g="new"]',    type:'pop',   label:'Panel'    },
-    { sel:'#side .grp[data-g="size"]',   type:'pop',   label:'Panel'    },
-    { sel:'#side .grp[data-g="pal"]',    type:'pop',   label:'Panel'    },
-    { sel:'#empty',                      type:'pop',   label:'Canvas'   },
-    { sel:'#right .grp[data-g="insp"]',  type:'slide', label:'Panel',    side:'r' },
-    { sel:'#right .grp[data-g="prog"]',  type:'pop',   label:'Panel'    },
-    { sel:'#right .grp[data-g="verify"]',type:'pop',   label:'Panel'    },
-    { sel:'#right .grp[data-g="use"]',   type:'pop',   label:'Panel'    },
-    { sel:'#dock',                       type:'slide', label:'Export',   side:'l' },
-    { sel:'#side .grp[data-g="algo"]',   type:'pop',   label:'Panel'    },
-    { sel:'#side .grp[data-g="tidy"]',   type:'pop',   label:'Panel'    }
+    { sel:'#bar',                        type:'draw', label:'Topbar',   side:'r' },
+    { sel:'#modebar',                    type:'draw', label:'Toolbar',  side:'l' },
+    { sel:'#paintbar',                   type:'draw', label:'Toolbar',  side:'r' },
+    { sel:'#side .grp[data-g="docs"]',   type:'draw',   label:'Panel'    },
+    { sel:'#side .grp[data-g="new"]',    type:'draw',   label:'Panel'    },
+    { sel:'#side .grp[data-g="size"]',   type:'draw',   label:'Panel'    },
+    { sel:'#side .grp[data-g="pal"]',    type:'draw',   label:'Panel'    },
+    { sel:'#empty',                      type:'draw',   label:'Canvas'   },
+    { sel:'#right .grp[data-g="insp"]',  type:'draw', label:'Panel',    side:'r' },
+    { sel:'#right .grp[data-g="prog"]',  type:'draw',   label:'Panel'    },
+    { sel:'#right .grp[data-g="verify"]',type:'draw',   label:'Panel'    },
+    { sel:'#right .grp[data-g="use"]',   type:'draw',   label:'Panel'    },
+    { sel:'#dock',                       type:'draw', label:'Export',   side:'l' },
+    { sel:'#side .grp[data-g="algo"]',   type:'draw',   label:'Panel'    },
+    { sel:'#side .grp[data-g="tidy"]',   type:'draw',   label:'Panel'    }
   ];
 
   /* ---------- 画布尺寸 ---------- */
@@ -6185,6 +6185,9 @@ renderProgress();
     });
   }
 
+  // 光标、选框、内容共享进度，从组件实际左上向右下框选
+  function drawProgress(B,s){ return easeIO(clamp(s/(B.dur*.85))); }
+
   /* ---------- 光标动作：返回视口坐标 + 工具形态 ---------- */
   function pose(B, s){
     var x = B.x, y = B.y, w = B.w, h = B.h;
@@ -6212,7 +6215,7 @@ renderProgress();
       return { x:lerp(a.cx, b.cx, m), y:lerp(a.cy, b.cy, m), tool:'arrow' };
     }
     if (B.type === 'draw'){
-      var kd = easeIO(clamp(s/(B.dur*.85)));
+      var kd = drawProgress(B,s);
       return { x:x + w*kd, y:y + h*kd, tool:'cross', drag:1 };
     }
     return { x:x + w/2, y:y + h/2, tool:'arrow' };
@@ -6253,9 +6256,9 @@ renderProgress();
       return;
     }
     if (B.type === 'draw'){
-      var k = clamp(s/(B.dur*.85));
-      el.style.opacity = '1';
-      el.style.clipPath = k < 1 ? 'inset(0 ' + ((1 - k)*100).toFixed(2) + '% 0 0)' : '';
+      var k = drawProgress(B,s), inv = ((1 - k)*100).toFixed(2);
+      el.style.opacity = k > 0 ? '1' : '0';
+      el.style.clipPath = k < 1 ? 'inset(0 ' + inv + '% ' + inv + '% 0)' : '';
     }
   }
 
@@ -6613,7 +6616,7 @@ renderProgress();
       var a = 0;
       if (active){
         // 元素还没真正出现前不画选框，避免框先于内容出现
-        var shown = B.type === 'slide' ? B.s >= B.dur*SLIDE_K : B.s > 0.02;
+        var shown = B.type === 'draw' ? B.s > 0 : B.type === 'slide' ? B.s >= B.dur*SLIDE_K : B.s > 0.02;
         a = shown ? 1 : 0;
       } else if (B.doneT){
         var ft = (now - B.doneT)/1000;
@@ -6629,8 +6632,8 @@ renderProgress();
       } else if (B.type === 'pop'){
         selBox(B.x, B.y, B.w, B.h, a, B.label, Math.round(B.w) + ' × ' + Math.round(B.h));
       } else {
-        var kd = clamp(B.s/(B.dur*.85));
-        selBox(B.x, B.y, Math.max(2, B.w*kd), Math.max(2, B.h*kd), a, B.label,
+        var kd = drawProgress(B,B.s);
+        selBox(B.x, B.y, B.w*kd, B.h*kd, a, B.label,
           Math.round(B.w*kd) + ' × ' + Math.round(B.h*kd));
       }
     }
